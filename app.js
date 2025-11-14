@@ -99,8 +99,8 @@ born in the 1500's.
 let veryOldInventors = [];
 
 // Complete the exercise in the space below:
- veryOldInventors = inventors.filter((inventors) =>  {
-    return inventors.year >= 1500 && inventors.year >= 1599;
+ veryOldInventors = inventors.filter((inventor) =>  {
+    return inventor.year >= 1500 && inventor.year <= 1599;
 });
 // Check your work:
 console.log('Exercise 1 my result: ', veryOldInventors);
@@ -128,9 +128,11 @@ Hint: Return a new object literal from the callback that looks like:
 let inventorNames = [];
 
 // Complete the exercise in the space below:
-inventorNames = inventorNames.map((name) => {
-  return inventorNames.first && inventorNames.last
+
+inventorNames = inventors.map((inventor) => {
+  return { first: inventor.first, last: inventor.last };
 })
+
 // Check your work:
 console.log('Exercise 2 my result: ', inventorNames);
 console.log('Exercise 2 correct result: ', [
@@ -158,7 +160,10 @@ the past to those born most recently).
 let sortedByBirthYear = [];
 
 // Complete the exercise in the space below:
-sortedByBirthYear.sort ()
+sortedByBirthYear = inventors.sort((a, b) => {
+ return a.year -b.year;
+})
+
 // Check your work:
 console.log('Exercise 3 my result: ', sortedByBirthYear);
 console.log('Exercise 3 correct result: ', [
@@ -220,9 +225,7 @@ Hint: Use the String.prototype.split() method to separate the first and last
 let firstLast = [];
 
 // Complete the exercise in the space below:
-firstLast = people.map(names => names.split('','')[0]); {
-
-};
+firstLast = people.map(names => names.split(" ").reverse().join(" ")); 
 
 // Check your work:
 console.log('Exercise 5 my result: ', firstLast);
@@ -285,7 +288,7 @@ let isAdultPresent = null;
 
 // Complete the exercise in the space below:
 isAdultPresent = devs.some((person) => {
-return person. year >=18
+return new Date().getFullYear() - person.year >=18
 });
 
 // Check your work:
@@ -309,7 +312,7 @@ let isEveryone19OrOlder = null;
 
 // Complete the exercise in the space below:
 isEveryone19OrOlder = devs.every((person) => {
-return person. year <=19
+return new Date().getFullYear - person. year <=19
 });
 // Check your work:
 console.log('Exercise 7 my result: ', isEveryone19OrOlder);
